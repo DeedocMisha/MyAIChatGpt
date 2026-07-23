@@ -1,0 +1,46 @@
+provider: ollama
+
+clients:
+  - type: openai-compatible
+    name: ollama
+    api_base: http://ollama:11434/v1
+    models:
+      # Универсальная модель (по умолчанию)
+      - name: llama3.1:8b
+        max_input_tokens: 128000
+        supports_function_calling: true
+
+      # Русский язык / анализ текста
+      - name: bambucha/saiga-llama3:8b  
+        max_input_tokens: 8192
+        supports_function_calling: false
+
+      # SQL / код / анализ БД
+      - name: deepseek-coder:6.7b
+        max_input_tokens: 16384
+        supports_function_calling: false
+
+      - name: nomic-embed-text
+        max_input_tokens: 16384
+        supports_function_calling: false
+
+default_model: "llama3.1:8b"
+
+temperature: null
+top_p: null
+stream: true
+save: true
+keybindings: emacs
+wrap: no
+wrap_code: false
+
+rag_embedding_model: null
+rag_reranker_model: null
+rag_top_k: 4
+rag_chunk_size: null
+rag_chunk_overlap: null
+document_loaders: {}
+
+serve_addr: 127.0.0.1:8000
+user_agent: auto
+save_shell_history: true
